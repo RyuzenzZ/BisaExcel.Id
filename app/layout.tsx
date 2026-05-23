@@ -40,10 +40,10 @@ export default function RootLayout({
   return (
     <html lang="id" className={cn(headingFont.variable, bodyFont.variable, monoFont.variable)}>
       <body
-        className="min-h-screen bg-[#fbfcfa] pb-16 font-sans text-[#1c1c1e] antialiased lg:pb-0"
+        className="min-h-screen bg-[#061b15] pb-16 font-sans text-white antialiased lg:pb-0"
       >
         <Navbar />
-        <main>{children}</main>
+        <main className="relative min-h-screen">{children}</main>
         <Footer />
         <BottomNav />
       </body>

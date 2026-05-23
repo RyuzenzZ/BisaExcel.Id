@@ -2,12 +2,15 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
-  CheckCircle2,
   CirclePlay,
   FileSpreadsheet,
+  GraduationCap,
+  LayoutDashboard,
   Medal,
+  ShieldCheck,
+  Sparkles,
   Target,
-  Timer,
+  Trophy,
 } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -21,18 +24,41 @@ const trackerRows = [
 
 const featureCards = [
   {
-    title: "Tes Kerja",
-    description: "Bank soal dan file latihan untuk admin, finance, HR, dan analyst.",
+    title: "Pembelajaran Terstruktur",
+    description: "Video, silabus, file latihan, kuis per bab, dan progress belajar dalam satu alur.",
+    icon: GraduationCap,
+  },
+  {
+    title: "Gamifikasi Serius",
+    description: "XP, level, badge, streak, dan dashboard yang membuat belajar Excel terasa terukur.",
+    icon: Sparkles,
+  },
+  {
+    title: "Excel Esport",
+    description: "Leaderboard, tantangan mingguan, dan turnamen studi kasus untuk menguji skill nyata.",
+    icon: Trophy,
+  },
+];
+
+const ecosystemCards = [
+  {
+    title: "Akun Peserta",
+    description: "Profil, statistik belajar, XP, sertifikat, notifikasi, dan preferensi akun.",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "LMS Excel",
+    description: "Katalog kursus, enrollment, video player, materi pendukung, dan tracking progress.",
+    icon: FileSpreadsheet,
+  },
+  {
+    title: "Latihan Interaktif",
+    description: "Kuis harian, challenge bank, flash quiz, dan simulator spreadsheet premium.",
     icon: Target,
   },
   {
-    title: "Productivity Lab",
-    description: "Kamus shortcut, challenge 60 detik, dan tracker skill harian.",
-    icon: Timer,
-  },
-  {
-    title: "Esport Challenge",
-    description: "Studi kasus kompetitif untuk menguji logika dan kecepatan Excel.",
+    title: "Kompetisi",
+    description: "Leaderboard global, turnamen Excel Combat, season system, dan badge achievement.",
     icon: Medal,
   },
 ];
@@ -44,17 +70,17 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-7xl flex-col px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="max-w-5xl pt-4 sm:pt-10">
             <div className="inline-flex items-center rounded-lg border border-lime-300/35 bg-lime-300/10 px-4 py-2 text-sm font-bold text-lime-100">
-              MVP Fase 1
+              BisaExcel.com - Kuasai Excel, Kuasai Karirmu
             </div>
 
             <h1 className="mt-10 max-w-4xl font-heading text-5xl font-bold leading-[1.02] tracking-normal text-white sm:text-7xl lg:text-8xl">
-              Kuasai Excel dengan pengalaman belajar premium.
+              Belajar Excel terstruktur, interaktif, dan kompetitif.
             </h1>
 
             <p className="mt-8 max-w-4xl text-lg leading-8 text-white/82 sm:text-2xl sm:leading-10">
-              BisaExcel.com membantu pelajar dan profesional Indonesia belajar
-              Excel lewat video, latihan, kuis, dan progress belajar yang
-              terukur dalam dashboard modern.
+              Platform LMS Excel berbahasa Indonesia untuk karyawan, mahasiswa,
+              pemilik UMKM, dan tim HR yang ingin belajar lewat video, latihan,
+              XP, badge, leaderboard, dan tantangan studi kasus.
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -76,7 +102,7 @@ export default function HomePage() {
                 )}
               >
                 <CirclePlay className="size-5" />
-                Lihat keunggulan
+                Lihat ekosistem
               </Link>
             </div>
           </div>
@@ -85,7 +111,7 @@ export default function HomePage() {
             <div className="premium-glass overflow-hidden rounded-lg">
               <div className="grid grid-cols-3 border-b border-emerald-200/15 px-5 py-4 text-sm font-semibold text-white/82">
                 <span>BisaExcel Tracker</span>
-                <span className="text-center">Belajar minggu ini</span>
+                <span className="text-center">XP, level, dan streak</span>
                 <span className="text-right text-yellow-300">Total XP: 310</span>
               </div>
               <div className="grid grid-cols-[1fr_0.8fr_0.45fr] border-b border-emerald-200/15 bg-[#082219]/70 px-5 py-4 text-sm font-bold text-white">
@@ -128,7 +154,7 @@ export default function HomePage() {
               Keunggulan
             </p>
             <h2 className="mt-4 font-heading text-4xl font-bold text-white sm:text-5xl">
-              Bukan sekadar nonton video, tapi latihan sampai terasa siap kerja.
+              Bukan sekadar nonton video, tapi sistem belajar lengkap untuk naik level.
             </h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -150,15 +176,43 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="bg-[#082219] px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="font-heading text-sm font-bold uppercase tracking-[0.18em] text-emerald-300">
+              Fitur Lengkap
+            </p>
+            <h2 className="mt-4 font-heading text-4xl font-bold text-white sm:text-5xl">
+              Satu platform untuk belajar, latihan, bersaing, dan membuktikan skill Excel.
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {ecosystemCards.map((card) => (
+              <div key={card.title} className="premium-glass premium-hover rounded-lg p-6">
+                <div className="flex size-12 items-center justify-center rounded-lg bg-lime-300/10 text-lime-200">
+                  <card.icon className="size-6" />
+                </div>
+                <h3 className="mt-6 font-heading text-xl font-bold text-white">
+                  {card.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-white/62">
+                  {card.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#082219] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 rounded-lg border border-emerald-300/15 bg-white/[0.04] p-8 sm:flex-row sm:items-center">
           <div>
             <div className="flex items-center gap-2 text-sm font-semibold text-yellow-300">
-              <CheckCircle2 className="size-4" />
-              Kursus gratis tersedia
+              <ShieldCheck className="size-4" />
+              Dibuat untuk pelajar dan profesional Indonesia
             </div>
             <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold text-white">
-              Mulai dari materi gratis, lanjutkan ke member saat siap naik level.
+              Mulai dari materi gratis, lanjutkan ke membership saat siap latihan lebih serius.
             </h2>
           </div>
           <Link

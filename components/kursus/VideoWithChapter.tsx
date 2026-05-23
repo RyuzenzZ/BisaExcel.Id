@@ -55,7 +55,14 @@ export function VideoWithChapter({
   );
   const playerRef = useRef<YouTubePlayer | null>(null);
   const lastSeekRef = useRef<number | null>(null);
+  const activeChapterIndexRef = useRef(activeChapterIndex);
+  const onActiveChapterChangeRef = useRef(onActiveChapterChange);
   const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    activeChapterIndexRef.current = activeChapterIndex;
+    onActiveChapterChangeRef.current = onActiveChapterChange;
+  }, [activeChapterIndex, onActiveChapterChange]);
 
   useEffect(() => {
     if (!youtubeId) {
@@ -70,7 +77,7 @@ export function VideoWithChapter({
       }
 
       playerRef.current = new window.YT.Player(elementId, {
-        host: "https://youtu.be/dcDj9RVPOq8?si=uEtEpMp2r_xDObNR",
+        host: "https://www.youtube-nocookie.com",
         videoId: youtubeId,
         playerVars: {
           modestbranding: 1,
@@ -124,13 +131,16 @@ export function VideoWithChapter({
           currentTime >= chapter.start_sec && currentTime <= chapter.end_sec,
       );
 
-      if (nextActiveIndex >= 0 && nextActiveIndex !== activeChapterIndex) {
-        onActiveChapterChange(nextActiveIndex);
+      if (
+        nextActiveIndex >= 0 &&
+        nextActiveIndex !== activeChapterIndexRef.current
+      ) {
+        onActiveChapterChangeRef.current(nextActiveIndex);
       }
     }, 1000);
 
     return () => window.clearInterval(interval);
-  }, [activeChapterIndex, chapters, isReady, onActiveChapterChange]);
+  }, [chapters, isReady]);
 
   if (!youtubeId) {
     return (

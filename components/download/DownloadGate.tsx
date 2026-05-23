@@ -4,6 +4,7 @@ import { CheckCircle2, FileSpreadsheet, Mail, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/client";
 import type { DownloadFile } from "@/lib/downloads";
 
 interface DownloadGateProps {
@@ -20,7 +21,28 @@ export function DownloadGate({ file }: DownloadGateProps) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setIsLoggedIn(Boolean(window.localStorage.getItem("bisaexcel:user")));
+    async function checkSession() {
+      try {
+        if (
+          !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+          !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+        ) {
+          setIsLoggedIn(Boolean(window.localStorage.getItem("bisaexcel:user")));
+          return;
+        }
+
+        const supabase = createClient();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+
+        setIsLoggedIn(Boolean(user));
+      } catch {
+        setIsLoggedIn(Boolean(window.localStorage.getItem("bisaexcel:user")));
+      }
+    }
+
+    checkSession();
   }, []);
 
   const handleDownload = () => {

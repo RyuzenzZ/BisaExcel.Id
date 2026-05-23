@@ -29,7 +29,7 @@ export function KursusCard({ course, progress }: KursusCardProps) {
   return (
     <Link
       href={`/kursus/${course.slug}`}
-      className="premium-glass group flex h-full flex-col overflow-hidden rounded-lg transition hover:-translate-y-0.5 hover:border-emerald-300/35"
+      className="premium-glass premium-hover group flex h-full flex-col overflow-hidden rounded-lg"
     >
       <div className="relative aspect-video overflow-hidden bg-[#082219]">
         {thumbnailUrl ? (

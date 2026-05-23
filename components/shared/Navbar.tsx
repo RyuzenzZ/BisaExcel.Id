@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -73,7 +74,7 @@ export async function Navbar() {
   const fallback = (user?.name ?? user?.email ?? "BE").slice(0, 2).toUpperCase();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#061b15]/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#061b15]/95">
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="Beranda Bisa Excel">
           <span className="flex size-9 items-center justify-center rounded-lg bg-white/10 text-emerald-300 ring-1 ring-white/10">
@@ -89,20 +90,24 @@ export async function Navbar() {
               <ChevronDown className="size-4" />
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-52 border-white/10 bg-[#082219] text-white">
-              <DropdownMenuLabel>Kategori Populer</DropdownMenuLabel>
-              {popularCourseLinks.map((item) => (
-                <DropdownMenuItem key={item.href} className="focus:bg-white/10 focus:text-white">
-                  <Link href={item.href} className="w-full">
-                    {item.label}
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>Kategori Populer</DropdownMenuLabel>
+                {popularCourseLinks.map((item) => (
+                  <DropdownMenuItem key={item.href} className="focus:bg-white/10 focus:text-white">
+                    <Link href={item.href} className="w-full">
+                      {item.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem className="focus:bg-white/10 focus:text-white">
+                  <Link href="/kursus" className="w-full">
+                    Semua Kursus
                   </Link>
                 </DropdownMenuItem>
-              ))}
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="focus:bg-white/10 focus:text-white">
-                <Link href="/kursus" className="w-full">
-                  Semua Kursus
-                </Link>
-              </DropdownMenuItem>
+              </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
           {navItems.map((item) => (
@@ -129,23 +134,27 @@ export async function Navbar() {
                 </Avatar>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>
-                  <span className="block text-sm text-[#1c1c1e]">{user.name ?? "Pengguna Bisa Excel"}</span>
-                  {user.email ? <span className="block truncate text-xs">{user.email}</span> : null}
-                </DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>
+                    <span className="block text-sm text-[#1c1c1e]">{user.name ?? "Pengguna Bisa Excel"}</span>
+                    {user.email ? <span className="block truncate text-xs">{user.email}</span> : null}
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <Link href="/dashboard" className="flex w-full items-center gap-2">
-                    <UserRound className="size-4" />
-                    Dashboard
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Link href="/keluar" className="flex w-full items-center gap-2">
-                    <LogOut className="size-4" />
-                    Keluar
-                  </Link>
-                </DropdownMenuItem>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <Link href="/dashboard" className="flex w-full items-center gap-2">
+                      <UserRound className="size-4" />
+                      Dashboard
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Link href="/keluar" className="flex w-full items-center gap-2">
+                      <LogOut className="size-4" />
+                      Keluar
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (

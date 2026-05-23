@@ -25,7 +25,7 @@ export function ShortcutCard({
     os === "windows" ? shortcut.kombinasi_windows : shortcut.kombinasi_mac;
 
   return (
-    <article className="group h-[260px] [perspective:1000px]">
+    <article className="premium-hover group h-[260px] rounded-lg [perspective:1000px]">
       <div
         className={cn(
           "relative h-full rounded-lg transition-transform duration-500 [transform-style:preserve-3d]",

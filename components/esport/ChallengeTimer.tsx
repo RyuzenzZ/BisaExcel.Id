@@ -74,7 +74,7 @@ export function ChallengeTimer({ challenge, onSubmitted }: ChallengeTimerProps) 
     };
 
     tick();
-    const interval = window.setInterval(tick, 1000);
+    const interval = window.setInterval(tick, 60_000);
 
     return () => window.clearInterval(interval);
   }, [challenge.deadline]);
@@ -104,7 +104,7 @@ export function ChallengeTimer({ challenge, onSubmitted }: ChallengeTimerProps) 
   };
 
   return (
-    <article className="premium-glass flex min-h-[520px] flex-col rounded-lg p-5">
+    <article className="premium-glass premium-hover fade-up flex min-h-[520px] flex-col rounded-lg p-5">
       <div className="grid flex-1 gap-5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">

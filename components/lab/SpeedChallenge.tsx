@@ -1,7 +1,7 @@
 "use client";
 
 import { Copy, RotateCcw, Timer } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { Shortcut, ShortcutOs } from "@/types";
@@ -21,6 +21,7 @@ export function SpeedChallenge({ shortcuts, os }: SpeedChallengeProps) {
   const [isRunning, setIsRunning] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
 
   const challengeItems = useMemo(
     () =>
@@ -63,20 +64,32 @@ export function SpeedChallenge({ shortcuts, os }: SpeedChallengeProps) {
     setIsRunning(true);
     setIsFinished(false);
     setCopied(false);
+    setStartedAt(Date.now());
+  };
 
-    const startedAt = Date.now();
-    const interval = window.setInterval(() => {
+  useEffect(() => {
+    if (!isRunning || !startedAt) {
+      return;
+    }
+
+    const updateTimeLeft = () => {
       const elapsed = Math.floor((Date.now() - startedAt) / 1000);
       const nextTimeLeft = Math.max(CHALLENGE_SECONDS - elapsed, 0);
       setTimeLeft(nextTimeLeft);
 
       if (nextTimeLeft === 0) {
-        window.clearInterval(interval);
         setIsRunning(false);
         setIsFinished(true);
       }
-    }, 250);
-  };
+    };
+
+    updateTimeLeft();
+    const interval = window.setInterval(() => {
+      updateTimeLeft();
+    }, 1000);
+
+    return () => window.clearInterval(interval);
+  }, [isRunning, startedAt]);
 
   const answerQuestion = (option: string) => {
     if (!isRunning || !currentQuestion) {
